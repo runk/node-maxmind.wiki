@@ -29,8 +29,8 @@ var location = maxmind.getLocation('66.6.44.4');
 var maxmind = require('maxmind');
 
 var cityLookup = maxmind.open('/path/to/GeoLiteCity.mmdb');
-var asnLookup = maxmind.init('/path/to/GeoIPASNum.mmdb');
-var ispLookup = maxmind.init('/path/to/GeoISP.mmdb');
+var asnLookup = maxmind.open('/path/to/GeoIPASNum.mmdb');
+var ispLookup = maxmind.open('/path/to/GeoISP.mmdb');
 
 var org = ispLookup.get('66.6.44.4');
 var org = asnLookup.get('66.6.44.4');
