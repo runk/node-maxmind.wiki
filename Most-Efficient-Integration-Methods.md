@@ -1,3 +1,5 @@
+Take all the load, processing and memory off of NodeJS.  The libmaxmind C program does all the heavy lifting in the background.  Also, run the process just once for each user and save the details in a session variable.
+
 Install libmaxmind binary
 --------------------------------------------------------------------------
 https://github.com/maxmind/libmaxminddb
