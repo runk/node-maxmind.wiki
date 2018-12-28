@@ -2,8 +2,41 @@ Install libmaxmind binary
 --------------------------------------------------------------------------
 https://github.com/maxmind/libmaxminddb
 
+app.js
+---------------------------------------------------------------------------
+```
+    require(require('path').join(__dirname, 'geo.js'))(req.session.ip, city => {
+      req.session.maxmind = 1
+      if(!city)
+        return next()
+      // console.log(JSON.stringify(city, null, 4))
+      if(!city.country) {
+        res.status(500).send('United States and Canada only').end()
+        return
+      }
+      if(!['US', 'CA'].includes(city.country)) {
+        res.status(500).send('United States and Canada only').end()
+        return
+      }
+      req.session.country = city.country
+      if(city.name)
+        req.session.city = city.name
+      if(city.state)
+        req.session.state = city.state
+      if(city.postal)
+        req.session.zip = city.postal
+      if(city.latitude)
+        req.session.latitude = city.latitude
+      if(city.longitude)
+        req.session.longitude = city.longitude
+      if(city.name && city.state)
+        req.session.search_query = city.name + ', ' + city.state
+      showVisitor()
+      next()
+    })
+```
 
-Reference libmaxmind binary directly within your middleware
+Reference libmaxmind binary directly within middleware
 ----------------------------------------------------------------------------
 ```
 module.exports = function(ip, cb) {
