@@ -13,7 +13,7 @@ $ sudo apt install libmaxminddb0 libmaxminddb-dev mmdb-bin
 app.js (include middleware)
 ---------------------------------------------------------------------------
 ```
-    require(require('path').join(__dirname, 'geo.js'))(req.session.ip, city => {
+    require(require('path').join(__dirname, 'maxmind-lib.js'))(req.session.ip, city => {
       req.session.maxmind = 1
       if(!city)
         return next()
