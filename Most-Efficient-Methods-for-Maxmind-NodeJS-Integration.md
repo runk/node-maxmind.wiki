@@ -3,7 +3,7 @@ Install libmaxmind binary
 https://github.com/maxmind/libmaxminddb
 
 
-Reference libmaxmind binary directly within your NodeJS middleware
+Reference libmaxmind binary directly within your middleware
 ----------------------------------------------------------------------------
 ```
 module.exports = function(ip, cb) {
