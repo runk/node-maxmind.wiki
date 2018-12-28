@@ -36,7 +36,7 @@ app.js
     })
 ```
 
-Reference libmaxmind binary directly within middleware
+maxmind-lib.js
 ----------------------------------------------------------------------------
 ```
 module.exports = function(ip, cb) {
