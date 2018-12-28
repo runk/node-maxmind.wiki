@@ -6,8 +6,8 @@ https://github.com/maxmind/libmaxminddb
 
 ```
 sudo add-apt-repository ppa:maxmind/ppa
-$ sudo apt update
-$ sudo apt install libmaxminddb0 libmaxminddb-dev mmdb-bin
+sudo apt update
+sudo apt install libmaxminddb0 libmaxminddb-dev mmdb-bin
 ```
 
 app.js (include middleware)
