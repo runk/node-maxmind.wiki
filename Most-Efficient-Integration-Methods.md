@@ -1,6 +1,6 @@
 Take all the load, processing and memory off of NodeJS.  The libmaxmind C program does all the heavy lifting in the background.  Node will now get the output directly from the lightning quick console.  No more waiting for the database to load each time you run your app, it's now always running, uninterrupted.  Run the console lookup process just once for each user, save the details in a session variable.
 
-Install libmaxmind binary
+Install libmaxmind binary - supperrr fast!
 --------------------------------------------------------------------------
 https://github.com/maxmind/libmaxminddb
 
