@@ -61,6 +61,7 @@ module.exports = function(ip, cb) {
 		return cb(false)
 	}
 	const execSync = require('child_process').execSync
+        // change this path to your GeoLite2-City.mmdb location
 	var out = execSync('/usr/bin/mmdblookup --file ' + require('path').join('node_modules/geolite2/dbs/', 'GeoLite2-City.mmdb') + ' --ip ' + ip,  [])
 	out = out.toString()
 	out = out.replace(/(<([^>]+)>)/ig, ',')   // remove all tags (later - only remove tags that are outside of double quotes!)
