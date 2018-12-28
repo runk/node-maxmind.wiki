@@ -24,6 +24,8 @@ app.use((req, res, next) => {
       if(!city)
         return next()
       // console.log(JSON.stringify(city, null, 4))
+
+      // optional country filter
       if(!city.country) {
         res.status(500).send('United States and Canada only').end()
         return
@@ -32,6 +34,7 @@ app.use((req, res, next) => {
         res.status(500).send('United States and Canada only').end()
         return
       }
+
       req.session.country = city.country
       if(city.name)
         req.session.city = city.name
@@ -43,9 +46,6 @@ app.use((req, res, next) => {
         req.session.latitude = city.latitude
       if(city.longitude)
         req.session.longitude = city.longitude
-      if(city.name && city.state)
-        req.session.search_query = city.name + ', ' + city.state
-      showVisitor()
       next()
     })
 })
