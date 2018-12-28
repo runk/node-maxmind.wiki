@@ -14,6 +14,9 @@ app.js (include middleware)
 ---------------------------------------------------------------------------
 ```
 app.use((req, res, next) => {
+    if(!req.session)
+      return next(new Error('err'))
+    req.session.ip = req.headers['x-real-ip'] // behind NGINX proxy
     require(require('path').join(__dirname, 'maxmind-lib.js'))(req.session.ip, city => {
       if(req.session.maxmind)
         return next()
