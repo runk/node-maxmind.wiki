@@ -13,7 +13,10 @@ $ sudo apt install libmaxminddb0 libmaxminddb-dev mmdb-bin
 app.js (include middleware)
 ---------------------------------------------------------------------------
 ```
+app.use((req, res, next) => {
     require(require('path').join(__dirname, 'maxmind-lib.js'))(req.session.ip, city => {
+      if(req.session.maxmind)
+        return next()
       req.session.maxmind = 1
       if(!city)
         return next()
@@ -42,6 +45,7 @@ app.js (include middleware)
       showVisitor()
       next()
     })
+})
 ```
 
 maxmind-lib.js
